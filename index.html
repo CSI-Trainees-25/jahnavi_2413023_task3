@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Campus Runner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui">
+    <div id="title-screen" class="overlay">
+      <h1>Campus Runner</h1>
+      <p>Collect books. Avoid obstacles. Reach the next level!</p>
+      <div class="btn-row">
+        <button id="start-btn">Start Game</button>
+        <button id="instructions-btn">Instructions</button>
+      </div>
+      <small>Use ← → or A D to move. Press Space to jump.</small>
+    </div>
+
+    <div id="hud" class="topbar">
+      <div>Score: <span id="score">0</span></div>
+      <div>Lives: <span id="lives">3</span></div>
+      <div>Level: <span id="level">1</span></div>
+      <div id="speed-indicator">Speed: <span id="speed">1.0x</span></div>
+    </div>
+
+    <div id="game-over" class="overlay hidden">
+      <h2>Game Over</h2>
+      <p id="final-score">Score: 0</p>
+      <div class="btn-row">
+        <button id="restart-btn">Restart</button>
+        <button id="menu-btn">Main Menu</button>
+      </div>
+    </div>
+
+    <div id="instructions" class="overlay hidden">
+      <h2>Instructions</h2>
+      <ul>
+        <li>Move left / right: ← → or A / D</li>
+        <li>Jump: Space or W / ↑</li>
+        <li>Collect books for +10 points each</li>
+        <li>Touching obstacles loses 1 life</li>
+        <li>Reach score thresholds to increase level (difficulty)</li>
+      </ul>
+      <div class="btn-row">
+        <button id="inst-back">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="gameCanvas" width="1024" height="576"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>

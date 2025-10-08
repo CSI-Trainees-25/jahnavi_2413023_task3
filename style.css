@@ -1,0 +1,97 @@
+:root{
+  --bg:#0f1724;
+  --panel:#0b1220;
+  --accent:#f59e0b;
+  --text:#e6eef8;
+  --muted:#9fb0d1;
+}
+
+*{box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+}
+
+body{
+  background: linear-gradient(180deg,#071029 0%, var(--bg) 100%);
+  color:var(--text);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#gameCanvas{
+  border-radius:12px;
+  box-shadow: 0 10px 40px rgba(2,6,23,0.7);
+  max-width:96vw;
+  width:1024px;
+  height:576px;
+  display:block;
+  background: linear-gradient(180deg,#9BD3FF 0%, #ffffff 40%); /* sky to light */
+}
+
+/* UI overlays */
+#ui{
+  position:absolute;
+  width:1024px;
+  max-width:96vw;
+  pointer-events:none;
+}
+
+.topbar{
+  pointer-events:auto;
+  display:flex;
+  gap:16px;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 16px;
+  background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(0,0,0,0.04));
+  border-radius:8px;
+  margin-bottom:8px;
+  width:100%;
+  color:var(--text);
+}
+
+.overlay{
+  pointer-events:auto;
+  position: absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:560px;
+  max-width:90vw;
+  background:rgba(3,7,18,0.88);
+  border-radius:12px;
+  padding:22px;
+  text-align:center;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.9);
+}
+
+.overlay h1{font-size:34px;margin-bottom:6px;color:var(--accent);}
+.overlay h2{color:var(--accent);margin-bottom:8px;}
+.overlay p{color:var(--muted);margin-bottom:12px;}
+.hidden{display:none;}
+
+.btn-row{display:flex;gap:12px;justify-content:center;margin-top:12px;}
+button{
+  cursor:pointer;
+  border:0;
+  background:var(--accent);
+  color:#0b1220;
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:600;
+  box-shadow:0 6px 18px rgba(245,158,11,0.18);
+}
+button.secondary{
+  background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06);
+  box-shadow:none;
+}
+
+/* small responsive */
+@media (max-width:640px){
+  #gameCanvas{height:360px;}
+  #ui{width:90vw;}
+  .overlay{width:92vw;padding:14px;}
+}
